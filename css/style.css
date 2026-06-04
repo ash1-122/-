@@ -1,0 +1,506 @@
+/* =========================================
+   个人主页 - 全局样式表
+   ========================================= */
+
+/* ---------- 全局重置 ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background: #000;
+}
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    /* 视频加载时用 poster 作为背景，加载完成后淡入 */
+    opacity: 0;
+    transition: opacity 0.15s ease-in;
+    will-change: opacity;
+}
+#bgVideo.loaded {
+    opacity: 1;
+}
+
+
+.page-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- 导航栏 ---------- */
+.navbar {
+    background-color: rgba(51, 51, 51, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 60px;
+    /* GPU 加速 backdrop-filter，避免滚动卡顿 */
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.navbar .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+.preach-count {
+    color: #fff;
+    font-size: 14px;
+    margin-left: 16px;
+    white-space: nowrap;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+    color: #aaa;
+}
+.nav-dropdown {
+    position: relative;
+}
+.nav-dropdown-title {
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    user-select: none;
+}
+.nav-dropdown-title:hover {
+    color: #aaa;
+}
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(51, 51, 51, 0.95);
+    border-radius: 0 0 6px 6px;
+    padding: 8px 0;
+    min-width: 100px;
+    list-style: none;
+}
+.nav-dropdown:hover .nav-dropdown-menu {
+    display: block;
+}
+.nav-dropdown-menu li {
+    padding: 0;
+}
+.nav-dropdown-menu a {
+    display: block;
+    padding: 8px 20px;
+    white-space: nowrap;
+}
+.nav-dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.nav-back {
+    opacity: 0.7;
+}
+.nav-back:hover {
+    opacity: 1;
+}
+
+/* ---------- 首页横幅 ---------- */
+.hero {
+    position: relative;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    overflow: hidden;
+    text-align: center;
+    min-height: calc(90vh + 35px);
+    padding-top: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.hero .highlight {
+    color: #ffd700;
+}
+
+.scroll-arrow {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 32px;
+    cursor: pointer;
+    animation: bounce 1.5s ease-in-out infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+.hero .subtitle {
+    font-size: 26px;
+    margin-bottom: 40px;
+    opacity: 0.85;
+}
+
+.btn-hero {
+    display: inline-block;
+    padding: 14px 44px;
+    background-color: #ffd700;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-hero:hover {
+    background-color: #e6c200;
+}
+
+/* ---------- 通用区块 ---------- */
+.section {
+    padding: 80px 0;
+}
+
+.section:nth-child(even) {
+    background-color: rgba(249, 249, 249, 0.1);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 48px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 40px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border-radius: 8px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.6);
+    margin: 10px auto 0;
+}
+
+
+/* ---------- 照片上传 ---------- */
+.photo-upload-panel {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 32px;
+}
+.btn-upload {
+    display: inline-block;
+    padding: 10px 36px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn-upload:hover {
+    background-color: #555;
+}
+.upload-status {
+    display: block;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 4px;
+    min-height: 20px;
+}
+
+/* ---------- 表情包下拉框 ---------- */
+.gallery-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    list-style: none;
+}
+.gallery-summary .section-title {
+    left: auto;
+    transform: none;
+}
+.gallery-summary::-webkit-details-marker {
+    display: none;
+}
+.gallery-toggle-icon {
+    font-size: 14px;
+    color: #fff;
+    transition: transform 0.3s;
+}
+details[open] .gallery-toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* ---------- 视频预览 ---------- */
+.video-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.video-preview-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+.video-preview-card video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: #000;
+}
+.video-preview-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 14px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: #fff;
+    font-size: 14px;
+}
+.video-preview-card:hover video {
+    filter: brightness(0.8);
+}
+.video-full-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.video-full-item h3 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.video-full-item video {
+    width: 100%;
+    border-radius: 8px;
+    background: #000;
+}
+
+/* ---------- 显示全部按钮 ---------- */
+.btn-show-all {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 32px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.btn-show-all:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- 照片墙 ---------- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+.gallery-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #999;
+    font-size: 16px;
+    padding: 60px 0;
+}
+.gallery-card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+.gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.gallery-thumb {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background-color: #eee;
+    cursor: pointer;
+}
+.btn-gallery-download {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 10px;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.gallery-card:hover .btn-gallery-download {
+    opacity: 1;
+}
+.btn-gallery-download:hover {
+    background: rgba(76, 175, 80, 0.8);
+}
+.btn-gallery-delete {
+    position: absolute;
+    top: 8px;
+    right: 56px;
+    padding: 4px 10px;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.gallery-card:hover .btn-gallery-delete {
+    opacity: 1;
+}
+.btn-gallery-delete:hover {
+    background: rgba(220, 50, 50, 0.85);
+}
+/* ---------- 菲比啾比弹出框 ---------- */
+.popup {
+    color: #ffd700;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 6px 16px;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 101;
+    white-space: nowrap;
+    animation: popupFade 1.5s ease-out forwards;
+}
+@keyframes popupFade {
+    0%   { opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ---------- Lightbox 全屏查看 ---------- */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.lightbox-img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 4px;
+}
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.lightbox-close:hover {
+    color: #ccc;
+}
+.lightbox-caption {
+    color: #ccc;
+    font-size: 14px;
+    margin-top: 16px;
+}
+

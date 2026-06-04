@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菲比啾比</title>
+    <link rel="icon" type="image/webp" href="images/菲比思考.webp">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== 背景视频 ========== -->
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto" src="videos/菲比下坠%202-%20Trim.mp4"></video>
+
+    <!-- ========== 页面内容 ========== -->
+    <div class="page-content">
+
+    <!-- ========== 导航栏 ========== -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <span class="logo">菲比啾比</span>
+            <span id="preachCount" class="preach-count">今日信教：0人</span>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-dropdown-title">教主 ▼</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="gallery.html">表情包</a></li>
+                        <li><a href="videos.html">视频</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== 首页横幅 ========== -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>菲比啾比！ <span class="highlight"></span></h1>
+            <p class="subtitle">你也要信教嘛</p>
+            <button id="btnPreach" class="btn-hero">信教</button>
+        </div>
+        <div class="scroll-arrow" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">↓</div>
+    </section>
+
+    <!-- ========== 教主表情包 ========== -->
+    <section id="gallery" class="section gallery">
+        <div class="container">
+            <details class="gallery-dropdown" open>
+                <summary class="gallery-summary">
+                    <a href="gallery.html" style="text-decoration:none;" onclick="event.stopPropagation()"><h2 class="section-title">教主表情包</h2></a>
+                    <span class="gallery-toggle-icon">▼</span>
+                </summary>
+                <div id="galleryGrid" class="gallery-grid">
+                    <p class="gallery-empty">还没有上传表情包，快去上传第一张吧！</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- ========== 教主视频 ========== -->
+    <section class="section gallery">
+        <div class="container">
+            <details class="gallery-dropdown" open>
+                <summary class="gallery-summary">
+                    <a href="videos.html" style="text-decoration:none;" onclick="event.stopPropagation()"><h2 class="section-title">教主视频</h2></a>
+                    <span class="gallery-toggle-icon">▼</span>
+                </summary>
+                <div id="videoPreviewGrid" class="video-preview-grid">
+                    <!-- 由 JS 动态加载 -->
+                </div>
+                <a href="videos.html" class="btn-show-all" style="display:block;text-align:center;margin-top:16px;text-decoration:none;">查看全部视频</a>
+            </details>
+        </div>
+    </section>
+
+    <!-- ========== 全屏查看弹窗 ========== -->
+    <div id="lightbox" class="lightbox" style="display:none;">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" class="lightbox-img" src="" alt="">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+
+    </div><!-- /page-content -->
+
+    <script src="js/db.js"></script>
+    <script src="js/videos.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/preset.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

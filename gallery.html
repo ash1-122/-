@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教主表情包 - 菲比啾比</title>
+    <link rel="icon" type="image/webp" href="images/菲比思考.webp">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========== 背景视频 ========== -->
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto" src="videos/菲比下坠%202-%20Trim.mp4"></video>
+
+    <!-- ========== 页面内容 ========== -->
+    <div class="page-content">
+
+    <!-- ========== 导航栏 ========== -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <span class="logo">菲比啾比</span>
+            <ul class="nav-links">
+                <li><a href="javascript:history.back()" class="nav-back">← 返回</a></li>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="gallery.html">教主表情包</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== 教主表情包 ========== -->
+    <section class="section gallery">
+        <div class="container">
+            <h2 class="section-title">教主表情包</h2>
+            <div class="photo-upload-panel">
+                <input type="file" id="photoInput" accept="image/*" hidden>
+                <button id="btnUpload" class="btn-upload">上传表情包</button>
+                <span id="uploadStatus" class="upload-status"></span>
+            </div>
+            <div id="galleryGrid" class="gallery-grid">
+                <p class="gallery-empty">还没有上传表情包，快去上传第一张吧！</p>
+            </div>
+        </div>
+    </section>
+
+    </div><!-- /page-content -->
+
+    <!-- ========== 全屏查看弹窗 ========== -->
+    <div id="lightbox" class="lightbox" style="display:none;">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" class="lightbox-img" src="" alt="">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/preset.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+</html>
